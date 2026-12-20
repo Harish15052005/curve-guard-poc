@@ -202,9 +202,9 @@ Tested on CPU-only Windows 11 (`Python 3.13.17`, `yolov8n.pt`, `imgsz=448`, full
 
 ## 7. Demo and Pitch Links
 
-- **Demo Video (under 2 minutes):** `[PASTE_DEMO_VIDEO_GOOGLE_DRIVE_LINK_HERE]`
-- **Pitch Deck (PDF):** `[PASTE_PITCH_DECK_GOOGLE_DRIVE_LINK_HERE]`
-- **Idea Submission Document:** `[PASTE_IDEA_SUBMISSION_GOOGLE_DRIVE_LINK_HERE]`
+- **Demo Video (under 2 minutes):** `https://drive.google.com/file/d/1C86isUlfCaCIsnonqlKgq8CBh8_BeRM3/view`
+- **Pitch Deck (PDF):** `https://drive.google.com/file/d/1XFo23LgwThi9SvVaST_QQ-dwlDBXfn9T/view?usp=drive_link`
+- **Idea Submission Document:** `https://drive.google.com/file/d/12MxK44m9qS86uwjCH7KHNEWRQi6L8dOa/view?usp=drive_link`
 
 ---
 
