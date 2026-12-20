@@ -1,0 +1,230 @@
+{
+  "clips": [
+    {
+      "set": "set_1",
+      "cam": "cam_a",
+      "unit": "unit_a",
+      "video": "sample_videos/cam_a_1.mp4",
+      "frames": 192,
+      "native_fps": 24.0,
+      "processing_fps": 40.44,
+      "avg_infer_ms": 22.07,
+      "tripwire_distance_m": 11.2,
+      "expected_p1_class": "truck",
+      "expected_p2_class": "car",
+      "ff_multiplier": 2.2,
+      "approaches_1x": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "speed_kmh": 26.3,
+          "confidence": 0.59,
+          "ts": 2.25
+        }
+      ],
+      "approaches_ff": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "speed_kmh": 57.9,
+          "confidence": 0.59,
+          "ts": 1.023
+        }
+      ],
+      "exits_1x": [
+        {
+          "event": "VEHICLE_EXIT",
+          "track_id": 3,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "confidence": 0.52,
+          "ts": 5.792
+        }
+      ]
+    },
+    {
+      "set": "set_1",
+      "cam": "cam_b",
+      "unit": "unit_b",
+      "video": "sample_videos/cam_b_1.mp4",
+      "frames": 192,
+      "native_fps": 24.0,
+      "processing_fps": 40.51,
+      "avg_infer_ms": 22.07,
+      "tripwire_distance_m": 8.0,
+      "expected_p1_class": "car",
+      "expected_p2_class": "truck",
+      "ff_multiplier": 1.65,
+      "approaches_1x": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "car",
+          "is_heavy": false,
+          "speed_kmh": 35.8,
+          "confidence": 0.72,
+          "ts": 1.917
+        }
+      ],
+      "approaches_ff": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "car",
+          "is_heavy": false,
+          "speed_kmh": 59.0,
+          "confidence": 0.72,
+          "ts": 1.162
+        }
+      ],
+      "exits_1x": [
+        {
+          "event": "VEHICLE_EXIT",
+          "track_id": 2,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "confidence": 0.39,
+          "ts": 6.292
+        }
+      ]
+    },
+    {
+      "set": "set_2",
+      "cam": "cam_a",
+      "unit": "unit_a",
+      "video": "sample_videos/cam_a_2.mp4",
+      "frames": 192,
+      "native_fps": 24.0,
+      "processing_fps": 41.57,
+      "avg_infer_ms": 21.46,
+      "tripwire_distance_m": 11.2,
+      "expected_p1_class": "car",
+      "expected_p2_class": "truck",
+      "ff_multiplier": 1.65,
+      "approaches_1x": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "car",
+          "is_heavy": false,
+          "speed_kmh": 31.1,
+          "confidence": 0.62,
+          "ts": 2.5
+        }
+      ],
+      "approaches_ff": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "car",
+          "is_heavy": false,
+          "speed_kmh": 51.3,
+          "confidence": 0.62,
+          "ts": 1.515
+        }
+      ],
+      "exits_1x": [
+        {
+          "event": "VEHICLE_EXIT",
+          "track_id": 2,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "confidence": 0.51,
+          "ts": 5.792
+        }
+      ]
+    },
+    {
+      "set": "set_2",
+      "cam": "cam_b",
+      "unit": "unit_b",
+      "video": "sample_videos/cam_b_2.mp4",
+      "frames": 192,
+      "native_fps": 24.0,
+      "processing_fps": 41.21,
+      "avg_infer_ms": 21.63,
+      "tripwire_distance_m": 8.0,
+      "expected_p1_class": "truck",
+      "expected_p2_class": "car",
+      "ff_multiplier": 2.75,
+      "approaches_1x": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "speed_kmh": 19.5,
+          "confidence": 0.79,
+          "ts": 2.333
+        }
+      ],
+      "approaches_ff": [
+        {
+          "event": "VEHICLE_APPROACH",
+          "track_id": 1,
+          "vehicle_class": "truck",
+          "is_heavy": true,
+          "speed_kmh": 53.7,
+          "confidence": 0.79,
+          "ts": 0.848
+        }
+      ],
+      "exits_1x": [
+        {
+          "event": "VEHICLE_EXIT",
+          "track_id": 2,
+          "vehicle_class": "car",
+          "is_heavy": false,
+          "confidence": 0.6,
+          "ts": 5.417
+        }
+      ]
+    }
+  ],
+  "network_and_logic": {
+    "udp_stats": {
+      "transport": "UDP_P2P_LOCAL",
+      "bind_port": 5101,
+      "peer_port": 5102,
+      "tx_packets": 30,
+      "rx_packets": 0,
+      "ack_packets": 30,
+      "avg_rtt_ms": 0.294,
+      "last_rtt_ms": 0.269,
+      "min_rtt_ms": 0.178,
+      "max_rtt_ms": 0.467
+    },
+    "lora_frame_bytes": 18,
+    "lora_frame_hex": "430400010001040107026b27a4610200f07e",
+    "uphill_downhill": {
+      "uphill_headline": "PROCEED \u2014 UPHILL PRIORITY",
+      "downhill_headline": "YIELD \u2014 UPHILL TRUCK"
+    },
+    "accident_watchdog": {
+      "timeout_sec": 6.5,
+      "unit_a_headline": "ACCIDENT IN CURVE \u2014 STOP",
+      "unit_b_headline": "ACCIDENT IN CURVE \u2014 STOP",
+      "authority_alert_emitted": true,
+      "authority_alert": {
+        "alert_id": "EMG-SAP-GHAT-04-A-002",
+        "curve_id": "SAP-GHAT-04",
+        "site_name": "Saputara Ghat Curve #4",
+        "gps_lat": 20.5796,
+        "gps_lon": 73.7481,
+        "vehicle_class": "truck",
+        "transit_id": "A-002",
+        "overdue_sec": 6.7,
+        "field_equivalent_sec": 45.0,
+        "timestamp_utc": "2026-12-20T09:48:17+00:00",
+        "severity": "EMERGENCY",
+        "both_blocked": false,
+        "message": "Missing TRUCK inside blind curve SAP-GHAT-04 (6.7s overdue)"
+      }
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURVE GUARD — Blind-Curve Safety System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- TOP CONTROL BAR (Single Slim Row) -->
+    <header class="top-bar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
+          <path d="M18 3 L33 30 H3 Z" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M14 25 C14 19, 22 19, 22 13" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="22" cy="13" r="2.2" fill="#ef4444"/>
+        </svg>
+        <span class="brand-title">CURVE GUARD</span>
+        <span class="site-chip" id="site-chip">SAP-GHAT-04 • 40 KM/H</span>
+      </div>
+
+      <nav class="scenario-nav" aria-label="Scenarios">
+        <button class="sc-btn" data-id="1" id="sc-1">1. No System (Crash)</button>
+        <button class="sc-btn" data-id="2" id="sc-2">2. Normal Safe</button>
+        <button class="sc-btn" data-id="3" id="sc-3">3. Over-Speeding</button>
+        <button class="sc-btn" data-id="4" id="sc-4">4. Uphill / Downhill</button>
+        <button class="sc-btn" data-id="5" id="sc-5">5. Curve Accident</button>
+      </nav>
+
+      <div class="right-controls">
+        <button class="ctrl-btn" id="btn-replay" title="Replay current scenario with fresh randomization">↻ Replay</button>
+        <button class="ctrl-btn" id="btn-fog" title="Toggle Fog / 24 GHz Radar Fallback">🌫 Fog / Radar</button>
+        <button class="ctrl-btn active" id="btn-voice" title="Toggle Local-Language Voice Alerts">🔊 Voice</button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE: 3 Balanced Columns -->
+    <main class="stage">
+      <!-- LEFT COLUMN: Cam A + Unit A Virtual LED Board -->
+      <section class="cam-col">
+        <div class="panel-head">
+          <div class="head-left">
+            <span class="dot" id="dot-a"></span>
+            <span class="col-title">CAM A</span>
+            <span class="sensor-badge" id="sensor-a">OPTICAL AI</span>
+          </div>
+          <span class="speed-readout monitoring" id="speed-a">MONITORING</span>
+        </div>
+
+        <div class="video-frame">
+          <img id="stream-a" src="/video/unit_a" alt="Camera A Feed" />
+        </div>
+
+        <div class="led-board severity-idle" id="led-a">
+          <div class="led-label">UNIT A • VIRTUAL LED BOARD</div>
+          <div class="led-icon" id="icon-a"></div>
+          <div class="led-headline" id="headline-a">CURVE CLEAR — MAX 40 KM/H</div>
+          <div class="led-subline" id="subline-a">MONITORING</div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: Hero 2D Top-Down Sharp Hairpin Map -->
+      <section class="map-col">
+        <div class="map-head">
+          <span class="map-title" id="map-scenario-title">SHARP HAIRPIN CURVE — TOP-DOWN VIEW</span>
+          <span class="completion-badge hidden" id="completion-badge"></span>
+        </div>
+
+        <div class="map-canvas-wrap">
+          <svg id="hairpin-svg" viewBox="0 0 540 500" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <!-- Rocky Cliff Pattern inside blind hairpin -->
+              <linearGradient id="cliffGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e2430"/>
+                <stop offset="55%" stop-color="#161b24"/>
+                <stop offset="100%" stop-color="#0f131b"/>
+              </linearGradient>
+              <!-- Valley Drop Gradient outside curve -->
+              <radialGradient id="valleyGrad" cx="50%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#0b1320"/>
+                <stop offset="100%" stop-color="#05080f"/>
+              </radialGradient>
+              <!-- Camera FOV Cone Gradients (pointing AWAY from bend) -->
+              <linearGradient id="fovA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="fovB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background Valley Drop -->
+            <rect x="0" y="0" width="540" height="500" rx="10" fill="url(#valleyGrad)"/>
+
+            <!-- Valley Topographic Contour Lines (Outside Curve) -->
+            <g fill="none" stroke="#162338" stroke-width="1.2" opacity="0.75">
+              <path d="M 18 485 Q 25 220 78 90 Q 170 8 270 10 Q 370 8 462 90 Q 515 220 522 485"/>
+              <path d="M 46 485 Q 52 240 102 118 Q 185 30 270 32 Q 355 30 438 118 Q 488 240 494 485"/>
+              <path d="M 74 485 Q 80 260 124 142 Q 198 54 270 55 Q 342 54 416 142 Q 460 260 466 485"/>
+            </g>
+            <text x="270" y="24" text-anchor="middle" fill="#334b6b" font-size="10" font-weight="700" letter-spacing="2">VALLEY DROP</text>
+
+            <!-- Passing Widening Bays (Subtle Shoulder Pads before Apex) -->
+            <path d="M 118 228 Q 106 196 122 162 L 152 175 L 146 234 Z" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+            <path d="M 422 228 Q 434 196 418 162 L 388 175 L 394 234 Z" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+
+            <!-- Hairpin Roadway Base (Outer Curb + Asphalt + Center Dash) -->
+            <!-- Centerline path: (152,475) -> (152,175) -> Semicircle R=118 to (388,175) -> (388,475) -->
+            <path d="M 152 475 L 152 175 A 118 118 0 0 1 388 175 L 388 475"
+                  fill="none" stroke="#475569" stroke-width="58" stroke-linecap="butt"/>
+            <path d="M 152 475 L 152 175 A 118 118 0 0 1 388 175 L 388 475"
+                  fill="none" stroke="#1e2636" stroke-width="52" stroke-linecap="butt"/>
+            <path d="M 152 475 L 152 175 A 118 118 0 0 1 388 175 L 388 475"
+                  fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="10 10" opacity="0.55"/>
+
+            <!-- Inner Blind Rocky Cliff Mass (Blocks Line-of-Sight between A & B) -->
+            <path d="M 184 475 L 184 180 A 86 86 0 0 1 356 180 L 356 475 Z"
+                  fill="url(#cliffGrad)" stroke="#3b475c" stroke-width="2"/>
+            <!-- Rocky Facet Lines -->
+            <g stroke="#2c3648" stroke-width="1.3" fill="none">
+              <path d="M 200 185 L 235 145 L 280 132 L 325 152 L 344 195"/>
+              <path d="M 196 248 L 244 218 L 298 228 L 346 254"/>
+              <path d="M 194 316 L 250 288 L 310 305 L 348 332"/>
+              <path d="M 196 390 L 258 364 L 318 386 L 346 410"/>
+              <path d="M 235 145 L 244 218 L 250 288 L 258 364"/>
+              <path d="M 280 132 L 298 228 L 310 305 L 318 386"/>
+            </g>
+            <text x="270" y="255" text-anchor="middle" fill="#64748b" font-size="11" font-weight="800" letter-spacing="1.8">ROCKY CLIFF</text>
+            <text x="270" y="272" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="1.2">ZERO LINE OF SIGHT</text>
+
+            <!-- CAMERA A FOV CONE (Mounted at approach mouth, looking AWAY from bend toward incoming traffic) -->
+            <polygon points="124,204 174,204 186,455 108,455" fill="url(#fovA)"/>
+            <!-- CAMERA B FOV CONE (Mounted at approach mouth, looking AWAY from bend toward incoming traffic) -->
+            <polygon points="366,204 416,204 432,455 354,455" fill="url(#fovB)"/>
+
+            <!-- CAM A HARDWARE ICON (Pointing Downward away from curve) -->
+            <g transform="translate(114, 198)">
+              <rect x="-13" y="-10" width="26" height="18" rx="4" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8"/>
+              <polygon points="-5,8 5,8 9,15 -9,15" fill="#38bdf8"/>
+              <text x="-20" y="2" text-anchor="end" fill="#7dd3fc" font-size="10" font-weight="800">CAM A</text>
+              <text x="-20" y="14" text-anchor="end" fill="#64748b" font-size="8">FOV ↓</text>
+            </g>
+
+            <!-- CAM B HARDWARE ICON (Pointing Downward away from curve) -->
+            <g transform="translate(426, 198)">
+              <rect x="-13" y="-10" width="26" height="18" rx="4" fill="#3b0764" stroke="#a855f7" stroke-width="1.8"/>
+              <polygon points="-5,8 5,8 9,15 -9,15" fill="#a855f7"/>
+              <text x="20" y="2" text-anchor="start" fill="#d8b4fe" font-size="10" font-weight="800">CAM B</text>
+              <text x="20" y="14" text-anchor="start" fill="#64748b" font-size="8">FOV ↓</text>
+            </g>
+
+            <!-- LED BOARD A ROADSIDE ICON (Facing oncoming drivers before curve entry) -->
+            <g id="map-led-a" transform="translate(104, 305)">
+              <rect id="map-led-a-box" x="-16" y="-11" width="32" height="22" rx="4" fill="#0f172a" stroke="#22c55e" stroke-width="2.2"/>
+              <line x1="16" y1="0" x2="24" y2="0" stroke="#64748b" stroke-width="2"/>
+              <text x="0" y="3" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="800">LED A</text>
+            </g>
+
+            <!-- LED BOARD B ROADSIDE ICON (Facing oncoming drivers before curve entry) -->
+            <g id="map-led-b" transform="translate(436, 305)">
+              <rect id="map-led-b-box" x="-16" y="-11" width="32" height="22" rx="4" fill="#0f172a" stroke="#22c55e" stroke-width="2.2"/>
+              <line x1="-24" y1="0" x2="-16" y2="0" stroke="#64748b" stroke-width="2"/>
+              <text x="0" y="3" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="800">LED B</text>
+            </g>
+
+            <!-- Approach Direction Labels -->
+            <text x="152" y="492" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800">APPROACH A</text>
+            <text x="388" y="492" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="800">APPROACH B</text>
+
+            <!-- Scenario 4 Grade Labels (Hidden unless Uphill/Downhill active) -->
+            <g id="grade-badge-a" class="hidden" transform="translate(64, 390)">
+              <rect x="-46" y="-13" width="92" height="26" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.6" id="grade-rect-a"/>
+              <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="900" id="grade-text-a">UPHILL ▲</text>
+            </g>
+            <g id="grade-badge-b" class="hidden" transform="translate(476, 390)">
+              <rect x="-46" y="-13" width="92" height="26" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.6" id="grade-rect-b"/>
+              <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="900" id="grade-text-b">DOWNHILL ▼</text>
+            </g>
+
+            <!-- Dynamic Vehicles Layer (Rendered smoothly by app.js) -->
+            <g id="veh-layer"></g>
+
+            <!-- Dynamic Crash / Incident Marker Layer -->
+            <g id="crash-layer"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Cam B + Unit B Virtual LED Board -->
+      <section class="cam-col">
+        <div class="panel-head">
+          <div class="head-left">
+            <span class="dot" id="dot-b"></span>
+            <span class="col-title">CAM B</span>
+            <span class="sensor-badge" id="sensor-b">OPTICAL AI</span>
+          </div>
+          <span class="speed-readout monitoring" id="speed-b">MONITORING</span>
+        </div>
+
+        <div class="video-frame">
+          <img id="stream-b" src="/video/unit_b" alt="Camera B Feed" />
+        </div>
+
+        <div class="led-board severity-idle" id="led-b">
+          <div class="led-label">UNIT B • VIRTUAL LED BOARD</div>
+          <div class="led-icon" id="icon-b"></div>
+          <div class="led-headline" id="headline-b">CURVE CLEAR — MAX 40 KM/H</div>
+          <div class="led-subline" id="subline-b">MONITORING</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM STRIP: Super Slim 1-Line Bar (4 Items Only) -->
+    <footer class="bottom-strip">
+      <div class="strip-item risk-item">
+        <span class="strip-label">CURVE RISK</span>
+        <span class="risk-num" id="risk-num">8</span>
+        <div class="risk-bar"><div class="risk-fill" id="risk-fill" style="width: 8%;"></div></div>
+      </div>
+
+      <div class="strip-item compliance-item">
+        <span class="strip-label">COMPLIANCE</span>
+        <span class="strip-val" id="compliance-val">READY • 0 OVER-SPEED</span>
+      </div>
+
+      <div class="strip-item alert-item" id="authority-alert-box">
+        <span class="strip-label">AUTHORITY ALERT</span>
+        <span class="alert-text" id="authority-alert-text">STANDBY • SAP-GHAT-04 (20.5796, 73.7481)</span>
+      </div>
+
+      <div class="export-wrap">
+        <span class="csv-toast hidden" id="csv-toast">✓ iRAD CSV Exported</span>
+        <a href="/api/export/irad.csv" download class="btn-export" id="btn-export-csv">⬇ Export iRAD CSV</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

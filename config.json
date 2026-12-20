@@ -1,0 +1,175 @@
+{
+  "site": {
+    "curve_id": "SAP-GHAT-04",
+    "name": "Saputara Ghat Curve #4",
+    "highway": "NH-953 Western Ghats Corridor",
+    "gps": {
+      "lat": 20.5796,
+      "lon": 73.7481
+    },
+    "safe_speed_kmh": 40.0,
+    "curve_length_m": 85.0
+  },
+  "model": {
+    "weights_path": "models/yolov8n.pt",
+    "conf_threshold": 0.32,
+    "iou_threshold": 0.45,
+    "imgsz": 448,
+    "vehicle_classes": {
+      "2": "car",
+      "3": "motorcycle",
+      "5": "bus",
+      "7": "truck"
+    },
+    "heavy_classes": [
+      "truck",
+      "bus"
+    ]
+  },
+  "timers": {
+    "missing_vehicle_timeout_sec": 7.8,
+    "field_missing_vehicle_timeout_sec": 45.0,
+    "scaling_note": "Single-stage Missing/Accident Detection timeout demo-scaled to 7.8s (45-60s in field deployment).",
+    "active_presence_ttl_sec": 7.0,
+    "heartbeat_interval_sec": 1.0
+  },
+  "network": {
+    "host": "127.0.0.1",
+    "unit_a_udp_port": 5001,
+    "unit_b_udp_port": 5002,
+    "scenario_engine_port": 8001,
+    "dashboard_host": "127.0.0.1",
+    "dashboard_port": 8000,
+    "stream_width": 640,
+    "stream_height": 360,
+    "jpeg_quality": 78
+  },
+  "units": {
+    "unit_a": {
+      "id": "unit_a",
+      "label": "UNIT A",
+      "udp_port": 5001,
+      "peer_udp_port": 5002,
+      "camera_feed_url": "http://127.0.0.1:8001/feed/cam_a",
+      "roi_y_min": 0.32,
+      "roi_polygon_norm": [
+        [
+          0.3,
+          0.32
+        ],
+        [
+          0.64,
+          0.32
+        ],
+        [
+          0.74,
+          1.0
+        ],
+        [
+          0.26,
+          1.0
+        ]
+      ],
+      "tripwire_y1_norm": 0.48,
+      "tripwire_y2_norm": 0.72,
+      "tripwire_distance_m": 11.2,
+      "min_box_area_norm": 0.008
+    },
+    "unit_b": {
+      "id": "unit_b",
+      "label": "UNIT B",
+      "udp_port": 5002,
+      "peer_udp_port": 5001,
+      "camera_feed_url": "http://127.0.0.1:8001/feed/cam_b",
+      "roi_y_min": 0.32,
+      "roi_polygon_norm": [
+        [
+          0.32,
+          0.32
+        ],
+        [
+          0.68,
+          0.32
+        ],
+        [
+          0.74,
+          1.0
+        ],
+        [
+          0.26,
+          1.0
+        ]
+      ],
+      "tripwire_y1_norm": 0.52,
+      "tripwire_y2_norm": 0.76,
+      "tripwire_distance_m": 8.0,
+      "min_box_area_norm": 0.008
+    }
+  },
+  "video_sets": {
+    "set_1": {
+      "cam_a": {
+        "video_path": "sample_videos/cam_a_1.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "total_frames": 192,
+        "duration_sec": 8.0,
+        "empty_frame": 107,
+        "empty_diff_score": 3.14,
+        "part1_end_frame": 106,
+        "part2_start_frame": 109,
+        "split_sec": 4.458,
+        "part1_class": "truck",
+        "part2_class": "car"
+      },
+      "cam_b": {
+        "video_path": "sample_videos/cam_b_1.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "total_frames": 192,
+        "duration_sec": 8.0,
+        "empty_frame": 95,
+        "empty_diff_score": 6.34,
+        "part1_end_frame": 68,
+        "part2_start_frame": 109,
+        "split_sec": 3.958,
+        "part1_class": "car",
+        "part2_class": "truck"
+      }
+    },
+    "set_2": {
+      "cam_a": {
+        "video_path": "sample_videos/cam_a_2.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "total_frames": 192,
+        "duration_sec": 8.0,
+        "empty_frame": 103,
+        "empty_diff_score": 2.56,
+        "part1_end_frame": 88,
+        "part2_start_frame": 106,
+        "split_sec": 4.292,
+        "part1_class": "car",
+        "part2_class": "truck"
+      },
+      "cam_b": {
+        "video_path": "sample_videos/cam_b_2.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "total_frames": 192,
+        "duration_sec": 8.0,
+        "empty_frame": 104,
+        "empty_diff_score": 6.03,
+        "part1_end_frame": 101,
+        "part2_start_frame": 107,
+        "split_sec": 4.333,
+        "part1_class": "truck",
+        "part2_class": "car"
+      }
+    }
+  }
+}

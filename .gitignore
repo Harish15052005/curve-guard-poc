@@ -1,0 +1,39 @@
+# Python virtual environments & cache (HEAVY - 1GB+ with PyTorch/OpenCV)
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Raw demo recordings, final demo video, and Playwright recorder helper (HEAVY)
+demo_clips/
+demo_recorder/
+*.webm
+Demo Video*.mp4
+
+# Unused old sample videos (keep cam_a_1/2.mp4 and cam_b_1/2.mp4 tracked!)
+sample_videos/unit_a_truck.mp4
+sample_videos/unit_b_car.mp4
+
+# Excluded hardware docs (software-only PoC submission)
+hardware/
+
+# Temporary helper scripts, exports, and archives
+export_repo_to_txt.py
+repo_snapshot.txt
+curve_guard_irad_*.csv
+*.zip
+*.log
+
+# Uncomment the line below ONLY if you want to skip pushing the 6.25 MB YOLO weights
+# (run_demo.py will automatically download yolov8n.pt on first launch if ignored)
+# models/*.pt
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
